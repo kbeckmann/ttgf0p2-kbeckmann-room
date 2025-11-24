@@ -74,10 +74,16 @@ wire  [8:0] points_y;
 
 assign points_x = 320;
 assign points_y = 240;
-wire [15:0] d = ((pix_x > (points_x - 192)) & (pix_x < (points_x + 192))) ?
-    ((pix_x - points_x) * (pix_x - points_x) + (pix_y - points_y) * (pix_y - points_y)) >> 7 :
-    192;
 
+// wire [15:0] d = ((pix_x > (points_x - 192)) & (pix_x < (points_x + 192))) ?
+//     ((pix_x - points_x) * (pix_x - points_x) + (pix_y - points_y) * (pix_y - points_y)) >> 7 :
+//     192;
+
+wire [10:0] dx = {1'b0, pix_x} - {1'b0, points_x};
+wire [10:0] dy = {1'b0, pix_y} - {1'b0, points_y};
+wire [21:0] dist_sq = dx*dx + dy*dy;
+wire inside_x = (pix_x > (points_x - 9'd192)) & (pix_x < (points_x + 9'd192));
+wire [15:0] d = inside_x ? dist_sq[15:0] : 16'd192;
 
 wire [31:0] VAL;
 

@@ -28,7 +28,7 @@ module tb ();
 `endif
 
   // Replace tt_um_example with your module name:
-  tt_um_kbeckmann_flame tt_um_kbeckmann_flame_instance (
+  tt_um_kbeckmann_room tt_um_kbeckmann_room_instance (
 
       // Include power ports for the Gate Level test:
 `ifdef GL_TEST

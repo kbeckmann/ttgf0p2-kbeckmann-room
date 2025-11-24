@@ -1,9 +1,9 @@
 # Tiny Tapeout project information
 project:
-  title:        "Flame demo"      # Project title
+  title:        "Room demo"      # Project title
   author:       "Konrad Beckmann & Linus Mårtensson"      # Your name
   discord:      "kbeckmann"      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
-  description:  "Flame demo"      # One line description of what your project does
+  description:  "Room demo"      # One line description of what your project does
   language:     "Verilog" # other examples include SystemVerilog, Amaranth, VHDL, etc
   clock_hz:     25000000       # Clock frequency in Hz (or 0 if not applicable)
 
@@ -11,7 +11,7 @@ project:
   tiles: "1x1"          # Valid values: 1x1, 1x2, 2x2, 3x2, 4x2, 6x2 or 8x2
 
   # Your top module name must start with "tt_um_". Make it unique by including your github username:
-  top_module:  "tt_um_kbeckmann_flame"
+  top_module:  "tt_um_kbeckmann_room"
 
   # List your project's source files here.
   # Source files must be in ./src and you must list each source file separately, one per line.
@@ -20,7 +20,7 @@ project:
     - "hvsync_gen.v"
     - "scale_rom.v"
     - "tria.v"
-    - "tt_um_kbeckmann_flame.v"
+    - "tt_um_kbeckmann_room.v"
     - "voice.v"
 
 # The pinout of your project. Leave unused pins blank. DO NOT delete or add any pins.
